@@ -63,8 +63,9 @@ singularity --version
 grep -q '^cni plugin path = /usr/lib/cni$' /etc/apptainer/apptainer.conf
 
 apt-get install -y -qq busybox-static > /dev/null
-# /usr/bin/busybox, or /usr/bin/busybox-static from Stonking on.
-BUSYBOX=$(dpkg -L busybox-static | grep -m1 -E '^/usr/bin/busybox(-static)?$')
+# /bin/busybox (Bookworm), /usr/bin/busybox, or /usr/bin/busybox-static
+# from Stonking on.
+BUSYBOX=$(dpkg -L busybox-static | grep -m1 -E '^(/usr)?/bin/busybox(-static)?$')
 useradd -m tester
 su tester -s /bin/bash -c 'set -e; cd ~
     mkdir -p rootfs/bin rootfs/etc
