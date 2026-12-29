@@ -2,8 +2,9 @@
 # Installs a built apptainer .deb in a clean container of its suite (native
 # architecture), over the suite's own apptainer where the archive has one,
 # then runs it: apptainer --version, the singularity alternative, and, as an
-# unprivileged user (user namespaces, no setuid), builds a SIF from a small
-# OCI image and runs a command in it.
+# unprivileged user (user namespaces, no setuid), builds a SIF from a tiny
+# busybox root filesystem and runs commands in it. The image is made
+# locally: registries rate-limit the CI runners' shared addresses.
 #
 # The container gets seccomp, AppArmor and the /proc masks lifted so a user
 # namespace can mount its own /proc, the way it would on a host. On a host
@@ -25,19 +26,15 @@ case "$SUITE" in
     *) echo "❌ Unsupported suite: ${SUITE}"; exit 1 ;;
 esac
 
-# A small multi-arch image, from a registry without Docker Hub's pull limits.
-TEST_IMAGE=${TEST_IMAGE:-docker://public.ecr.aws/docker/library/alpine:3}
-
 docker run --rm -i \
     --security-opt seccomp=unconfined \
     --security-opt apparmor=unconfined \
     --security-opt systempaths=unconfined \
     -v "$(realpath "$DEB"):/tmp/$(basename "$DEB"):ro" "$IMAGE" \
-    bash -s "/tmp/$(basename "$DEB")" "$TEST_IMAGE" << 'EOS'
+    bash -s "/tmp/$(basename "$DEB")" << 'EOS'
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 DEB=$1
-TEST_IMAGE=$2
 # Ubuntu ships apptainer and containernetworking-plugins in universe, which
 # the minimal images may leave out.
 if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
@@ -65,10 +62,16 @@ apptainer --version
 singularity --version
 grep -q '^cni plugin path = /usr/lib/cni$' /etc/apptainer/apptainer.conf
 
+apt-get install -y -qq busybox-static > /dev/null
 useradd -m tester
-su tester -s /bin/bash -c "set -e; cd ~
-    apptainer -q build alpine.sif '$TEST_IMAGE'
-    apptainer -s exec alpine.sif cat /etc/alpine-release
-    [ \"\$(apptainer -s exec alpine.sif id -u)\" = \"\$(id -u)\" ]"
+su tester -s /bin/bash -c 'set -e; cd ~
+    mkdir -p rootfs/bin rootfs/etc
+    cp /bin/busybox rootfs/bin/
+    for c in sh cat id; do ln -s busybox rootfs/bin/$c; done
+    echo apptainer-smoke-test > rootfs/etc/release
+    apptainer -q build test.sif rootfs/
+    [ "$(apptainer -s exec test.sif cat /etc/release)" = apptainer-smoke-test ]
+    [ "$(apptainer -s exec test.sif id -u)" = "$(id -u)" ]
+    apptainer -s exec test.sif sh -c "echo exec ok: uid \$(id -u)"'
 EOS
 echo "  ✅ $(basename "$DEB") installs and runs on ${SUITE}"

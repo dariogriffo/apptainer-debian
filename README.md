@@ -148,8 +148,8 @@ on a host of that architecture.
 
 `build_src.sh` creates each suite's source package; `build_debian.sh`
 compiles one suite's `.deb` from it, and `test_deb.sh <deb> <suite>` installs it
-over the suite's own apptainer in a clean container, then builds and runs a
-SIF as an unprivileged user.
+over the suite's own apptainer in a clean container, then builds a SIF from a
+busybox root filesystem and runs it as an unprivileged user.
 
 ## Roadmap
 
