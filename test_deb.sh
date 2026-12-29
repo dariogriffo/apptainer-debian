@@ -63,10 +63,12 @@ singularity --version
 grep -q '^cni plugin path = /usr/lib/cni$' /etc/apptainer/apptainer.conf
 
 apt-get install -y -qq busybox-static > /dev/null
+# /usr/bin/busybox, or /usr/bin/busybox-static from Stonking on.
+BUSYBOX=$(dpkg -L busybox-static | grep -m1 -E '^/usr/bin/busybox(-static)?$')
 useradd -m tester
 su tester -s /bin/bash -c 'set -e; cd ~
     mkdir -p rootfs/bin rootfs/etc
-    cp /bin/busybox rootfs/bin/
+    cp '"$BUSYBOX"' rootfs/bin/busybox
     for c in sh cat id; do ln -s busybox rootfs/bin/$c; done
     echo apptainer-smoke-test > rootfs/etc/release
     apptainer -q build test.sif rootfs/
