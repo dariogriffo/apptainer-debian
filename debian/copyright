@@ -1,0 +1,251 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Apptainer
+Source: https://github.com/apptainer/apptainer
+Comment:
+  "~"  : not packaged;
+  "~~" : FTBFS with system package;
+
+Files: *
+Copyright:
+ 2015-2017, Gregory M. Kurtzer <gmkurtzer@lbl.gov>
+ 2016-2017, The Regents of the University of California
+ 2017, SingularityWare, LLC
+ 2018-2025, SyLabs, Inc.
+ 2020, Control Command Inc.
+ Contributors to the Apptainer project, established as Apptainer a Series of LF Projects LLC.
+License: BSD-3-Clause-LBNL and BSD-3-Clause
+Comment:
+ Newer parts of the code base are under the standard BSD-3-Clause license.
+
+Files: makeit/*
+       mlocal/checks/basechecks.chk
+Copyright: 2016-2018 Yannick Cote <yhcote@gmail.com>
+License: ISC
+
+Files:
+ internal/pkg/ociplatform/*
+Copyright:
+ Contributors to the Apptainer project, established as Apptainer a Series of LF Projects LLC.
+ The containerd Authors
+License: Apache-2.0
+
+Files:
+ internal/pkg/fakeroot/idtools_libsubid.go
+Copyright:
+ Contributors to the Apptainer project, established as Apptainer a Series of LF Projects LLC.
+ 2018-2025, SyLabs, Inc.
+ The Linux Foundation and its contributors
+License: Apache-2.0
+
+Files:
+ internal/app/apptainer/instance_linux.go
+Copyright:
+ Contributors to the Apptainer project, established as Apptainer a Series of LF Projects LLC.
+ 2018-2025, SyLabs, Inc.
+ The Linux Foundation and its contributors
+License: BSD-3-Clause-LBNL and Apache-2.0
+Comment:
+ Includes code from https://github.com/docker/cli
+ Released under the Apache License Version 2.0
+
+Files:
+ internal/pkg/runtime/engine/config/oci/generate/generate.go
+Copyright:
+ Contributors to the Apptainer project, established as Apptainer a Series of LF Projects LLC.
+ 2018-2025, SyLabs, Inc.
+ The Linux Foundation
+License: BSD-3-Clause-LBNL and Apache-2.0
+Comment:
+ This file contains modified code originally taken from:
+ github.com/opencontainers/runtime-tools/generate/config.go
+
+Files:
+ pkg/build/types/bundle.go
+Copyright:
+ Contributors to the Apptainer project, established as Apptainer a Series of LF Projects LLC.
+ 2023, SyLabs, Inc.
+ 2018 Google LLC
+License: BSD-3-Clause-LBNL and Apache-2.0
+Comment:
+ The following code is adapted from:
+ https://github.com/google/go-containerregistry/blob/v0.15.2/pkg/authn/keychain.go
+
+Files:
+ pkg/util/archive/archive.go
+Copyright:
+ Contributors to the Apptainer project, established as Apptainer a Series of LF Projects LLC.
+ 2013-2018 Docker, Inc.
+License: BSD-3-Clause-LBNL and Apache-2.0
+Comment:
+ Contains code adapted from:
+ https://github.com/moby/moby/tree/master/pkg/archive
+
+Files:
+ pkg/util/loop/loop.go
+Copyright:
+ Contributors to the Apptainer project, established as Apptainer a Series of LF Projects LLC.
+ 2013-2018 Docker, Inc.
+ 2021, Genomics plc.
+License: BSD-3-Clause-LBNL and Apache-2.0
+Comment:
+ Contains code adapted from:
+ https://github.com/moby/moby/tree/master/pkg/archive
+
+Files: vendor/*
+Copyright: The authors of the vendored Go modules
+License: various
+Comment:
+ This build is compiled from upstream's release tarball, which vendors its
+ Go dependencies (Debian links its own golang-*-dev packages instead). Their
+ licenses are listed in upstream's LICENSE_DEPENDENCIES.md and
+ LICENSE_THIRD_PARTY.md, and each module's own license file is under vendor/.
+
+Files: debian/*
+Copyright:
+ 2016, Dave Love <fx@gnu.org>
+ 2016-2017, Yaroslav Halchenko <debian@onerussian.com>
+ 2019, Afif Elghraoui <afif@debian.org>
+ 2025 Roland Mas <lolando@debian.org>
+ 2026 Fierro Viejo <fierroviejo@fierroviejo.com>
+ 2026 Viktor Pashaiev <w.paszajew@gmail.com>
+ 2026 Dario Griffo <dariogriffo@gmail.com>
+License: BSD-2-Clause
+Comment: Adapted from Debian's apptainer packaging (sources.debian.org/src/apptainer).
+
+Files: debian/generate_manpages
+Copyright:
+ Yaroslav Halchenko 2016
+License: MIT
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+ this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+ .
+ 3. Neither the name of the copyright holder nor the names of its
+ contributors may be used to endorse or promote products derived from this
+ software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-Clause-LBNL
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ (1) Redistributions of source code must retain the above copyright notice,
+ this list of conditions and the following disclaimer.
+ .
+ (2) Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+ .
+ (3) Neither the name of the University of California, Lawrence Berkeley
+ National Laboratory, U.S. Dept. of Energy nor the names of its contributors
+ may be used to endorse or promote products derived from this software without
+ specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ .
+ You are under no obligation whatsoever to provide any bug fixes, patches, or
+ upgrades to the features, functionality or performance of the source code
+ ("Enhancements") to anyone; however, if you choose to make your Enhancements
+ available either publicly, or directly to Lawrence Berkeley National
+ Laboratory, without imposing a separate written license agreement for such
+ Enhancements, then you hereby grant the following license: a  non-exclusive,
+ royalty-free perpetual license to install, use, modify, prepare derivative
+ works, incorporate into other computer software, distribute, and sublicense
+ such enhancements or derivative works thereof, in binary and source code form.
+ .
+ This software is licensed under a customized 3-clause BSD license.  Please
+ consult LICENSE file distributed with the sources of this project regarding
+ your rights to use or distribute this software.
+ .
+ NOTICE.  This Software was developed under funding from the U.S. Department of
+ Energy and the U.S. Government consequently retains certain rights. As such,
+ the U.S. Government has been granted for itself and others acting on its
+ behalf a paid-up, nonexclusive, irrevocable, worldwide license in the Software
+ to reproduce, distribute copies to the public, prepare derivative works, and
+ perform publicly and display publicly, and to permit other to do so.
+
+License: BSD-2-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice, this
+ list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: ISC
+ Permission to use, copy, modify, and/or distribute this software for any
+ purpose with or without fee is hereby granted, provided that the above
+ copyright notice and this permission notice appear in all copies.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+ SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.
+
+License: Apache-2.0
+ On Debian systems, the complete text of the Apache License 2.0 can
+ be found in "/usr/share/common-licenses/Apache-2.0"

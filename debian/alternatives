@@ -1,0 +1,9 @@
+Name: singularity
+Link: /usr/bin/singularity
+Alternative: /usr/bin/singularity.apptainer
+Dependents:
+  /usr/bin/run-singularity run-singularity /usr/bin/run-singularity.apptainer
+  /usr/share/man/man1/singularity.1.gz singularity.1.gz /usr/share/man/man1/singularity.apptainer.1.gz
+  /usr/share/man/man1/run-singularity.1.gz run-singularity.1.gz /usr/share/man/man1/run-singularity.apptainer.1.gz
+  /usr/share/bash-completion/completions/singularity singularity-bash-completion /usr/share/bash-completion/completions/singularity.apptainer
+Priority: 50

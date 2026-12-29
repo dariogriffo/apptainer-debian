@@ -1,0 +1,4 @@
+usr/share/bash-completion
+var/lib/apptainer
+var/lib/apptainer/mnt
+var/lib/apptainer/mnt/source

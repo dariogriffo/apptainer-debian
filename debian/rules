@@ -1,0 +1,93 @@
+#!/usr/bin/make -f
+# Debian's apptainer rules (sources.debian.org/src/apptainer), building from
+# upstream's release tarball with its vendored Go modules and the Go release
+# upstream's mconfig asks for (hstgo_preferred_version, installed under
+# /opt/go by the Dockerfile) instead of Debian's golang-*-dev packages.
+#
+# Same configuration as Debian: unprivileged only (--without-suid, no
+# starter-suid), no bundled CNI plugins (--without-network; the
+# containernetworking-plugins package provides them in /usr/lib/cni), helpers
+# in /usr/lib/<multiarch>/apptainer, and singularity/run-singularity provided
+# through the "singularity" alternative.
+
+include /usr/share/dpkg/architecture.mk
+include /usr/share/dpkg/pkg-info.mk
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+# Causes static variable to become having multiple instances, so we need to strip it away
+# See https://github.com/singularityware/singularity/issues/1947
+export DEB_LDFLAGS_MAINT_STRIP=-Wl,-Bsymbolic-functions
+
+PKGDIR = debian/apptainer
+DISTRIBUTION := $(shell dpkg-parsechangelog -SDistribution)
+
+export PATH := /opt/go/bin:$(PATH)
+export GOTOOLCHAIN = local
+export GOFLAGS = -mod=vendor
+export GOCACHE = $(CURDIR)/debian/go-cache
+export GOPATH = $(CURDIR)/debian/go-path
+export HOME = $(CURDIR)/debian/home
+export APPTAINER_CACHEDIR = $(CURDIR)/debian/home/cache
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	./mconfig -v \
+	  -b builddir \
+	  -V $(DEB_VERSION_UPSTREAM) \
+	  --prefix=/usr \
+	  --sysconfdir=/etc \
+	  --libexecdir=/usr/lib/$(DEB_HOST_MULTIARCH) \
+	  --localstatedir=/var/lib \
+	  --mandir=/usr/share/man \
+	  --without-network \
+	  --without-suid \
+	  --without-libsubid \
+	;
+
+# Everything comes from vendor/: no module proxy.
+override_dh_auto_build:
+	$(MAKE) -C builddir GOPROXY=off
+
+# Upstream's unit tests need privileges and a network; Debian runs a subset.
+override_dh_auto_test:
+
+override_dh_auto_install:
+	$(MAKE) -C builddir install DESTDIR=$(CURDIR)/$(PKGDIR) GOPROXY=off
+	mv -v $(PKGDIR)/usr/bin/singularity $(PKGDIR)/usr/bin/singularity.apptainer
+	mv -v $(PKGDIR)/usr/bin/run-singularity $(PKGDIR)/usr/bin/run-singularity.apptainer
+	: # move bash completions into now new standard location (upstream
+	: # installs them there already)
+	-mv -v $(PKGDIR)/etc/bash_completion.d $(PKGDIR)/usr/share/bash-completion/completions
+	for i in $(PKGDIR)/usr/share/bash-completion/completions/*singularity* ; do mv -v $$i $$i.apptainer ; done
+	: # Debian points the CNI plugin path at containernetworking-plugins'
+	: # /usr/lib/cni by patching the compiled-in default; set it in the
+	: # shipped apptainer.conf instead, which leaves upstream's source as is.
+	grep -q '^#cni plugin path =$$' $(PKGDIR)/etc/apptainer/apptainer.conf
+	sed -i 's|^#cni plugin path =$$|cni plugin path = /usr/lib/cni|' $(PKGDIR)/etc/apptainer/apptainer.conf
+ifneq (,$(filter noble questing resolute stonking,$(DISTRIBUTION)))
+	: # Ubuntu 23.10 and later restrict unprivileged user namespaces with
+	: # AppArmor; Ubuntu's own apptainer installs upstream's userns profile.
+	install -D -m 644 debian/apparmor-userns $(PKGDIR)/etc/apparmor.d/apptainer
+	dh_apparmor --profile-name=apptainer -papptainer
+endif
+
+override_dh_install:
+	dh_install -XLICENSE.md
+
+execute_before_dh_installman:
+	: # Very sloppy man pages for now
+	debian/generate_manpages $(PKGDIR) $(DEB_VERSION)
+
+execute_after_dh_installman:
+	rm $(PKGDIR)/usr/share/man/man1/singularity.1
+
+# dwz can't process Go's DWARF on every suite.
+override_dh_dwz:
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
+
+override_dh_auto_clean:
+	rm -rf builddir debian/go-cache debian/go-path debian/home

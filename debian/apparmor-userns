@@ -1,0 +1,13 @@
+# Adapted from upstream's dist/debian/apparmor-userns, the profile Ubuntu's
+# own apptainer installs: it lets the starter create unprivileged user
+# namespaces on Ubuntu 23.10 and later. Attached to this package's paths
+# (the starter lives in /usr/lib/<multiarch>/apptainer/bin, as in Debian).
+abi <abi/4.0>,
+include <tunables/global>
+
+profile apptainer /usr/{bin/apptainer,lib/*/apptainer/bin/starter} flags=(unconfined) {
+  userns,
+
+  # Site-specific additions and overrides. See local/README for details.
+  include if exists <local/apptainer>
+}
